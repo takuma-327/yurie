@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>セラピストのための英単語クイズ</title>
+    <title>セラピストのための英単語クイズ30</title>
     <style>
         :root {
-            --primary-color: #1b4332; /* Zaku-inspired Deep Green */
+            --primary-color: #1b4332; /* 深みのあるグリーン */
             --secondary-color: #40916c;
             --bg-color: #f4f7f6;
             --card-bg: #ffffff;
@@ -216,16 +216,18 @@
 
 <div class="app-container">
     <header>
-        <h1>Therapist English Quiz</h1>
-        <p>海外（北米）で闘うセラピストのための英単語</p>
+        <h1>Therapist English Quiz 30</h1>
+        <p>海外（北米）で生きていくセラピストの必修30問</p>
     </header>
 
+    <!-- Quiz Screen -->
     <div class="quiz-body" id="quiz-screen">
-        <div class="progress" id="progress-text">Question 1 / 5</div>
+        <div class="progress" id="progress-text">Question 1 / 30</div>
         <div class="question-box" id="question-text">日本語の問題文がここに入ります</div>
         
         <div class="options-list" id="options-container">
-            </div>
+            <!-- 選択肢ボタンがJSで生成される -->
+        </div>
 
         <div class="feedback-box" id="feedback-box">
             <div class="feedback-title" id="feedback-title">正解！</div>
@@ -235,11 +237,12 @@
         <button class="action-btn" id="next-btn" onclick="nextQuestion()">次へ進む</button>
     </div>
 
+    <!-- Result Screen -->
     <div class="result-screen" id="result-screen">
         <h2>おつかれさまでした！</h2>
-        <p style="margin-bottom: 20px; color:#718096;">海外進出へ一歩前進です！</p>
+        <p style="margin-bottom: 20px; color:#718096;" id="result-comment">素晴らしい集中力です！</p>
         <div class="score-circle">
-            <div id="final-score">0 / 0</div>
+            <div id="final-score">0 / 30</div>
             <span>SCORE</span>
         </div>
         <button class="action-btn" style="display:block;" onclick="restartQuiz()">もう一度挑戦する</button>
@@ -247,19 +250,18 @@
 </div>
 
 <script>
-    // 問題データ（追加・編集が簡単にできるようにここに集約）
     const quizData = [
         {
             question: "「僧帽筋（首から肩、背中にかけての大きな筋肉）」の正しい解剖学英語は？",
             options: ["Trapezius", "Scapula", "Lumbar", "Glutes"],
             answer: "Trapezius",
-            explanation: "Trapezius（トラペジウス）は、北米の現場のカルテや保険申請で超頻出する筋肉です。「肩こり」の施術で必ず触る場所ですね。"
+            explanation: "Trapezius（トラペジウス、略してTrapsとも呼ばれます）は、北米の現場カルテや保険申請で超頻出する筋肉です。「肩こり」の施術で必ず触る場所ですね。"
         },
         {
             question: "施術の始めに「うつ伏せになってください」と伝える時の正しいフレーズは？",
             options: ["Please lie face down.", "Please lie face up.", "Please turn over.", "Please lean forward."],
             answer: "Please lie face down.",
-            explanation: "face down で「うつ伏せ」です。ちなみに仰向けは「Please lie face up」になります。"
+            explanation: "face down で「うつ伏せ」です。おでこを枕に当てるように指示する時は「Please put your face in the cradle.」とも言います。"
         },
         {
             question: "患者さんが訴える「ズキズキするような波のある痛み」を表現する英単語は？",
@@ -278,9 +280,170 @@
             options: ["Palpate", "Massage", "Apply pressure", "Stretch"],
             answer: "Palpate",
             explanation: "Palpate（パルペイト）は「触診する」というプロらしい医療用語で、アメリカやカナダの学校でも徹底的に叩き込まれます。"
+        },
+        {
+            question: "「鎖骨（さこつ）」を指す解剖学用語はどれ？",
+            options: ["Clavicle", "Scapula", "Sternum", "Femur"],
+            answer: "Clavicle",
+            explanation: "Clavicle（クラヴィクル）は鎖骨です。日常用語では Collarbone（カラーボーン）とも呼ばれます。デコルテ周辺の施術時に意識する骨です。"
+        },
+        {
+            question: "「骨盤（こつばん）」の英語表現として正しいものはどれ？",
+            options: ["Pelvis", "Patella", "Sacrum", "Spine"],
+            answer: "Pelvis",
+            explanation: "Pelvis（ペルヴィス）は骨盤を指します。骨盤調整や腰痛のアプローチの際に非常によく使われる言葉です。"
+        },
+        {
+            question: "太ももの裏側にある筋肉群「ハムストリングス」の英語表記は？",
+            options: ["Hamstrings", "Quadriceps", "Gastrocnemius", "Adductors"],
+            answer: "Hamstrings",
+            explanation: "Hamstrings（ハムストリングス）は太もも裏の筋群です。ちなみに太もも前側（大腿四頭筋）は Quadriceps（クアドリセップス、略してQuads）と言います。"
+        },
+        {
+            question: "ふくらはぎの筋肉「腓腹筋（ひふくきん）」を指す専門用語は？",
+            options: ["Gastrocnemius", "Soleus", "Tibialis", "Hamstrings"],
+            answer: "Gastrocnemius",
+            explanation: "Gastrocnemius（ガストロクネミウス）は腓腹筋です。その下にあるヒラメ筋は Soleus（ソレウス）と言い、合わせてふくらはぎを構成します。"
+        },
+        {
+            question: "お尻の大きな筋肉「大臀筋（だいでんきん）」の専門用語は？",
+            options: ["Gluteus maximus", "Gluteus medius", "Piriformis", "Psoas major"],
+            answer: "Gluteus maximus",
+            explanation: "Gluteus maximus（グルーテウス マキシマス、通称Glutes）は一番表層にある大きなお尻の筋肉です。腰痛治療のキーポイントになります。"
+        },
+        {
+            question: "坐骨神経痛の原因になりやすい、お尻の奥にある「梨状筋（りじょうきん）」は？",
+            options: ["Piriformis", "Iliopsoas", "Pectineus", "Obturator"],
+            answer: "Piriformis",
+            explanation: "Piriformis（ピリフォルミス）は梨状筋です。ここが硬くなると坐骨神経（Sciatic nerve）を圧迫して、足のしびれ（Sciatica）を引き起こします。"
+        },
+        {
+            question: "五十肩などの原因となる、肩のインナーマッスル「回旋筋腱板（ローテーターカフ）」は？",
+            options: ["Rotator cuff", "Deltoid", "Pectoralis major", "Latissimus dorsi"],
+            answer: "Rotator cuff",
+            explanation: "Rotator cuff（ローテーターカフ）は、肩甲下筋、棘上筋、棘下筋、小円筋の4つのインナーマッスルの総称です。肩痛治療では避けて通れません。"
+        },
+        {
+            question: "「脊椎・背骨」を指す、カルテによく書く単語は？",
+            options: ["Spine", "Ribs", "Sternum", "Sacrum"],
+            answer: "Spine",
+            explanation: "Spine（スパイン）は背骨・脊椎を指します。「Spinal column」とも言います。背骨沿いのキワをほぐす時にカルテによく記載します。"
+        },
+        {
+            question: "「うつ伏せ」から「仰向けになってください」とお客様に向きを変えてもらう指示は？",
+            options: ["Please turn over and lie face up.", "Please bend your knees.", "Please lie on your side.", "Please sit up."],
+            answer: "Please turn over and lie face up.",
+            explanation: "turn over（裏返る）を使って「仰向け（face up）になってください」と伝えます。「Please flip over.（ひっくり返って）」とカジュアルに言うセラピストも多いです。"
+        },
+        {
+            question: "「横向き（側臥位）になってください」と指示するフレーズは？",
+            options: ["Please lie on your side.", "Please lie face down.", "Please sit up straight.", "Please lean back."],
+            answer: "Please lie on your side.",
+            explanation: "lie on your side で「横向き（側臥位）になる」です。妊婦さんのマッサージ（Prenatal massage）などで多用します。"
+        },
+        {
+            question: "「力を抜いて、リラックスしてくださいね」と優しく促す表現は？",
+            options: ["Please let your body go loose and relax.", "Please hold your breath.", "Please make yourself stiff.", "Please push against me."],
+            answer: "Please let your body go loose and relax.",
+            explanation: "「Let your body go loose.（体をだらんとさせて）」や「Just let your arm go heavy.（腕の重みを私に預けて）」といった表現は、施術中に力が入っているお客様によく使います。"
+        },
+        {
+            question: "「圧の強さは大丈夫ですか？（もっと強く、または弱くしますか？）」と聞く定番のセリフは？",
+            options: ["How is the pressure?", "Is it painful?", "Where does it hurt?", "Are you comfortable?"],
+            answer: "How is the pressure?",
+            explanation: "「How is the pressure?（圧加減はいかがですか？）」は施術中の超基本フレーズです。「Is it too deep/firm?（深すぎますか？）」や「Do you want more pressure?（もっと強くしますか？）」もセットで使えます。"
+        },
+        {
+            question: "「痛かったら、いつでも（遠慮なく）教えてくださいね」と伝える思いやりの一言は？",
+            options: ["Please let me know if it's too painful.", "Please bear with the pain.", "No pain, no gain, okay?", "Tell me when you are done."],
+            answer: "Please let me know if it's too painful.",
+            explanation: "「Please let me know if it's too painful.（痛すぎたら教えてください）」や「Let me know if this hurts.（痛かったら言ってくださいね）」は、信頼関係を築くための大切な声かけです。"
+        },
+        {
+            question: "「室温は大丈夫ですか？ 寒くないですか？」と、お客様の快適さを確認するフレーズは？",
+            options: ["Are you warm enough?", "Is the music too loud?", "Do you like this lotion?", "Is the table comfortable?"],
+            answer: "Are you warm enough?",
+            explanation: "「Are you warm enough?（十分温かいですか？ 寒くないですか？）」は、脱衣して受けるオイルマッサージなどの現場で非常に重要です。「Are you cold?」と聞くよりもポジティブで丁寧な響きになります。"
+        },
+        {
+            question: "お客様が「足が痺れている（しびれている）」と訴える時に使う単語は？",
+            options: ["Numb / Numbness", "Sore / Soreness", "Stiff / Stiffness", "Swollen / Swelling"],
+            answer: "Numb / Numbness",
+            explanation: "Numb（ナム）は「しびれている、感覚がない」、Numbness（ナムネス）は「しびれ」です。坐骨神経痛やヘルニアのヒアリングで必ず出てきます。"
+        },
+        {
+            question: "筋肉痛や、使いすぎて「筋肉が全体的にジンジン痛む、だるい」状態を表す形容詞は？",
+            options: ["Sore", "Sharp", "Tight", "Spasmed"],
+            answer: "Sore",
+            explanation: "Sore（ソア）は、運動後の筋肉痛や、使いすぎて痛重い時に「My shoulders are sore.」のように使います。とても日常的な単語です。"
+        },
+        {
+            question: "施術後に「揉み返し（一時的なだるさや痛み）」が起こるかもしれない、と説明する時の表現は？",
+            options: ["You might feel a bit sore tomorrow.", "You might get bruised tomorrow.", "You might be healed tomorrow.", "You might feel light tomorrow."],
+            answer: "You might feel a bit sore tomorrow.",
+            explanation: "英語圏には「揉み返し」という一言の単語はありません。そのため、「明日は少し筋肉痛のようなだるさ（sore）が出るかもしれません」と説明するのが一般的です。"
+        },
+        {
+            question: "急に「足がつった！」という状態を訴える表現はどれ？",
+            options: ["Muscle cramp / Charlie horse", "Muscle tear", "Joint dislocation", "Bruise"],
+            answer: "Muscle cramp / Charlie horse",
+            explanation: "Muscle cramp（筋肉の痙攣）や、アメリカで特によく使われる口語表現「Charlie horse（チャーリーホース）」は、ふくらはぎなどが「つる」ことを指します。"
+        },
+        {
+            question: "「捻挫（ねんざ）」を意味する英語はどれ？",
+            options: ["Sprain", "Strain", "Fracture", "Arthritis"],
+            answer: "Sprain",
+            explanation: "Sprain（スプレイン）は捻挫（靭帯の損傷）です。筋肉や腱を痛める「肉離れ・筋違え」は Strain（ストレイン）と言い、現地でも厳密に区別されます。"
+        },
+        {
+            question: "「ここが一番ひどい凝り（トリガーポイント）ですね」と伝える時の「凝りのかたまり・結節」を指す単語は？",
+            options: ["Knot", "Bone", "Skin", "Muscle fluid"],
+            answer: "Knot",
+            explanation: "Knot（ノット：結び目）は、触診で見つかるコリコリした筋肉の硬結（凝りのかたまり）のことです。「You have a big knot in your shoulder.（肩に大きな凝りがありますね）」のように使います。"
+        },
+        {
+            question: "「深呼吸して、息を吐いてください」とストレッチや圧をかけるタイミングで指示するフレーズは？",
+            options: ["Take a deep breath in, and exhale.", "Hold your breath, and touch your toes.", "Cough deeply and relax.", "Inhale and hold it forever."],
+            answer: "Take a deep breath in, and exhale.",
+            explanation: "Take a deep breath in（深く息を吸って）、and exhale（そして吐き出して：または breathe out）は、ストレッチをかける時や、強い圧を入れるタイミングで非常に効果的な声かけです。"
+        },
+        {
+            question: "「衣服をどこまで脱げばいいですか？」とお客様に聞かれた際、「下着はそのままで大丈夫ですよ」と答える時の丁寧な表現は？",
+            options: ["You can leave your underwear on.", "You must take off everything.", "Please wear your clothes.", "Keep your pants on."],
+            answer: "You can leave your underwear on.",
+            explanation: "leave 〜 on で「〜を身につけたままにする」です。不安を感じさせないよう、「Underwear is optional, you can leave it on.（下着はつけたまま、お好みでどちらでも大丈夫ですよ）」と安心させてあげます。"
+        },
+        {
+            question: "「シーツで常に体を覆いますので、安心してリラックスしてください」という、北米で厳格に定められているシーツテクニック（ドレーピング）に関する説明は？",
+            options: ["You will be properly draped at all times.", "I will cover you with a plastic sheet.", "You do not need any sheets.", "Please hold the towel tight."],
+            answer: "You will be properly draped at all times.",
+            explanation: "Draping（ドレーピング：シーツやタオルで露出部以外を隠す技術）は、北米のライセンスや学校で最も厳しく指導される倫理・安全基準です。「draped」を使うことでプロフェッショナルな印象を与えられます。"
+        },
+        {
+            question: "「首が寝違えてしまって、回らないんです」とお客様が言っている時の表現は？",
+            options: ["I have a stiff neck and can't turn it.", "My head is spinning.", "I fell off my bed.", "I hurt my throat."],
+            answer: "I have a stiff neck and can't turn it.",
+            explanation: "「stiff neck（首の凝り・強張）」を使って表現します。「寝違えた」は「I slept wrong on my neck.（首を悪くして寝てしまった）」とも表現されます。"
+        },
+        {
+            question: "施術が終わった後、「ゆっくり時間をかけて起き上がってくださいね」と伝える気遣いのフレーズは？",
+            options: ["Take your time getting up.", "Please stand up quickly.", "Go home now.", "Get dressed immediately."],
+            answer: "Take your time getting up.",
+            explanation: "施術後は血流が良くなり急に起き上がると立ちくらみ（dizziness）を起こすことがあるため、Take your time getting up.（時間をかけて起きてくださいね）と声をかけるのが一流のセラピストの作法です。"
         }
     ];
 
+    // 配列をランダムにシャッフルする関数 (Fisher-Yates アルゴリズム)
+    function shuffleArray(array) {
+        const clone = [...array];
+        for (let i = clone.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [clone[i], clone[j]] = [clone[j], clone[i]];
+        }
+        return clone;
+    }
+
+    let shuffledQuestions = [];
     let currentQuestionIndex = 0;
     let score = 0;
 
@@ -294,10 +457,13 @@
     const quizScreen = document.getElementById('quiz-screen');
     const resultScreen = document.getElementById('result-screen');
     const finalScore = document.getElementById('final-score');
+    const resultComment = document.getElementById('result-comment');
 
     function initQuiz() {
         currentQuestionIndex = 0;
         score = 0;
+        // 毎回起動時に問題の順番をシャッフルする
+        shuffledQuestions = shuffleArray(quizData);
         quizScreen.style.display = 'flex';
         resultScreen.style.display = 'none';
         showQuestion();
@@ -309,11 +475,14 @@
         nextBtn.style.display = 'none';
         optionsContainer.innerHTML = '';
 
-        const currentData = quizData[currentQuestionIndex];
-        progressText.innerText = `Question ${currentQuestionIndex + 1} / ${quizData.length}`;
+        const currentData = shuffledQuestions[currentQuestionIndex];
+        progressText.innerText = `Question ${currentQuestionIndex + 1} / ${shuffledQuestions.length}`;
         questionText.innerText = currentData.question;
 
-        currentData.options.forEach(option => {
+        // 4つの選択肢の並び順も毎回シャッフルする
+        const shuffledOptions = shuffleArray(currentData.options);
+
+        shuffledOptions.forEach(option => {
             const button = document.createElement('button');
             button.innerText = option;
             button.classList.add('option-btn');
@@ -323,7 +492,7 @@
     }
 
     function checkAnswer(selectedButton, selectedOption) {
-        const currentData = quizData[currentQuestionIndex];
+        const currentData = shuffledQuestions[currentQuestionIndex];
         const allButtons = optionsContainer.querySelectorAll('.option-btn');
         
         // 全ボタンを無効化
@@ -354,7 +523,7 @@
 
     function nextQuestion() {
         currentQuestionIndex++;
-        if (currentQuestionIndex < quizData.length) {
+        if (currentQuestionIndex < shuffledQuestions.length) {
             showQuestion();
         } else {
             showResult();
@@ -364,7 +533,18 @@
     function showResult() {
         quizScreen.style.display = 'none';
         resultScreen.style.display = 'flex';
-        finalScore.innerText = `${score} / ${quizData.length}`;
+        finalScore.innerText = `${score} / ${shuffledQuestions.length}`;
+        
+        // スコアに応じたコメント
+        if (score === 30) {
+            resultComment.innerText = "完璧です！今すぐ海外のスパでトップセラピストとして働けます！🌟";
+        } else if (score >= 20) {
+            resultComment.innerText = "素晴らしい知識量です！現地のカレッジの授業も余裕でついていけますよ！👍";
+        } else if (score >= 10) {
+            resultComment.innerText = "基礎はバッチリ！繰り返し解いて、体に覚え込ませていきましょう！😊";
+        } else {
+            resultComment.innerText = "伸びしろがたくさんあります！毎日ポチポチ挑戦して少しずつ覚えましょう！✊";
+        }
     }
 
     function restartQuiz() {
@@ -377,3 +557,12 @@
 
 </body>
 </html>
+```
+eof
+
+---
+
+### 🌟 アップデート後の効果
+これでアプリをリロードしたり、最後の「もう一度挑戦する」ボタンを押したりするたびに、全く違う順番で問題が出題され、ボタンの選択肢（A・B・C・D）の配置も毎回ランダムにシャッフルされます！
+
+友達の英語学習がより本格的で実践的になるはずです。GitHubにこのコードを上書きコミットしたら、お友達に「ランダム版になったよ！」と伝えてあげてください。
