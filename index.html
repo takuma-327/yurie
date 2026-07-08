@@ -23,22 +23,28 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        body {
+        html, body {
             background-color: var(--bg-color);
             color: var(--text-color);
-            line-height: 1.6;
+            line-height: 1.5;
+            width: 100%;
+            overflow-x: hidden; /* 横はみ出しを強制リセット */
+        }
+
+        body {
             padding: 10px;
             display: flex;
             justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
         }
 
         .app-container {
             width: 100%;
-            max-width: 480px;
+            max-width: 450px; /* スマホサイズに最適化 */
             background: var(--card-bg);
             border-radius: 16px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-            min-height: calc(100vh - 20px);
             display: flex;
             flex-direction: column;
             overflow: hidden;
@@ -47,14 +53,14 @@
         header {
             background-color: var(--primary-color);
             color: white;
-            padding: 20px 15px;
+            padding: 18px 15px;
             text-align: center;
         }
 
         header h1 {
             font-size: 1.2rem;
             font-weight: bold;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
         }
 
         header p {
@@ -63,53 +69,50 @@
         }
 
         .quiz-body {
-            padding: 20px 15px;
-            flex-grow: 1;
+            padding: 15px;
             display: flex;
             flex-direction: column;
+            width: 100%;
         }
 
         .progress {
             font-size: 0.85rem;
             color: #718096;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
             font-weight: bold;
         }
 
         .question-box {
-            font-size: 1.1rem;
+            font-size: 1rem;
             font-weight: bold;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
             background: #f8fafc;
-            padding: 15px;
+            padding: 12px;
             border-left: 5px solid var(--secondary-color);
             border-radius: 4px;
+            word-break: break-all; /* 長い単語の改行対策 */
         }
 
         .options-list {
             display: flex;
             flex-direction: column;
-            gap: 12px;
-            margin-bottom: 25px;
+            gap: 10px;
+            margin-bottom: 15px;
+            width: 100%;
         }
 
         .option-btn {
             background: #ffffff;
             border: 2px solid #e2e8f0;
             border-radius: 10px;
-            padding: 15px;
-            font-size: 1rem;
+            padding: 14px;
+            font-size: 0.95rem;
             text-align: left;
             cursor: pointer;
             transition: all 0.2s ease;
             font-weight: 500;
-        }
-
-        @media (hover: hover) {
-            .option-btn:hover {
-                border-color: var(--secondary-color);
-                background: #f0fdf4;
-            }
+            width: 100%;
+            word-break: break-word;
         }
 
         .option-btn.correct {
@@ -130,10 +133,11 @@
         }
 
         .feedback-box {
-            margin-bottom: 20px;
-            padding: 15px;
+            margin-bottom: 15px;
+            padding: 12px;
             border-radius: 10px;
             display: none;
+            width: 100%;
         }
 
         .feedback-box.correct {
@@ -152,13 +156,14 @@
 
         .feedback-title {
             font-weight: bold;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
+            font-size: 0.95rem;
         }
 
         .explanation {
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             color: var(--text-color);
-            margin-top: 5px;
+            margin-top: 4px;
         }
 
         .action-btn {
@@ -166,34 +171,30 @@
             color: white;
             border: none;
             border-radius: 10px;
-            padding: 16px;
+            padding: 15px;
             font-size: 1rem;
             font-weight: bold;
             cursor: pointer;
             width: 100%;
-            margin-top: auto;
-            display: none;
             text-align: center;
-        }
-
-        .action-btn:active {
-            background-color: var(--primary-color);
+            display: none;
+            margin-top: 10px;
         }
 
         /* Result Screen */
         .result-screen {
             display: none;
             text-align: center;
-            padding: 40px 20px;
+            padding: 35px 15px;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            flex-grow: 1;
+            width: 100%;
         }
 
         .score-circle {
-            width: 120px;
-            height: 120px;
+            width: 110px;
+            height: 110px;
             border-radius: 50%;
             background: var(--primary-color);
             color: white;
@@ -201,13 +202,13 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            font-size: 1.8rem;
+            font-size: 1.6rem;
             font-weight: bold;
             margin-bottom: 20px;
         }
 
         .score-circle span {
-            font-size: 0.9rem;
+            font-size: 0.8rem;
             opacity: 0.8;
         }
     </style>
@@ -220,27 +221,23 @@
         <p>海外（北米）で生きていくセラピストの必修30問</p>
     </header>
 
-    <!-- Quiz Screen -->
     <div class="quiz-body" id="quiz-screen">
         <div class="progress" id="progress-text">Question 1 / 30</div>
-        <div class="question-box" id="question-text">日本語の問題文がここに入ります</div>
+        <div class="question-box" id="question-text">日本語の問題文</div>
         
-        <div class="options-list" id="options-container">
-            <!-- 選択肢ボタンがJSで生成される -->
-        </div>
+        <div class="options-list" id="options-container"></div>
 
         <div class="feedback-box" id="feedback-box">
             <div class="feedback-title" id="feedback-title">正解！</div>
-            <div class="explanation" id="explanation-text">解説がここに入ります。</div>
+            <div class="explanation" id="explanation-text">解説</div>
         </div>
 
         <button class="action-btn" id="next-btn" onclick="nextQuestion()">次へ進む</button>
     </div>
 
-    <!-- Result Screen -->
     <div class="result-screen" id="result-screen">
         <h2>おつかれさまでした！</h2>
-        <p style="margin-bottom: 20px; color:#718096;" id="result-comment">素晴らしい集中力です！</p>
+        <p style="margin-bottom: 20px; color:#718096; font-size: 0.9rem;" id="result-comment">素晴らしい集中力です！</p>
         <div class="score-circle">
             <div id="final-score">0 / 30</div>
             <span>SCORE</span>
@@ -294,7 +291,7 @@
             explanation: "Pelvis（ペルヴィス）は骨盤を指します。骨盤調整や腰痛のアプローチの際に非常によく使われる言葉です。"
         },
         {
-            question: "太ももの裏側にある筋肉群「ハムストリングス」の英語表記は？",
+            question: "太も目の裏側にある筋肉群「ハムストリングス」の英語表記は？",
             options: ["Hamstrings", "Quadriceps", "Gastrocnemius", "Adductors"],
             answer: "Hamstrings",
             explanation: "Hamstrings（ハムストリングス）は太もも裏の筋群です。ちなみに太もも前側（大腿四頭筋）は Quadriceps（クアドリセップス、略してQuads）と言います。"
@@ -433,17 +430,6 @@
         }
     ];
 
-    // 配列をランダムにシャッフルする関数 (Fisher-Yates アルゴリズム)
-    function shuffleArray(array) {
-        const clone = [...array];
-        for (let i = clone.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [clone[i], clone[j]] = [clone[j], clone[i]];
-        }
-        return clone;
-    }
-
-    let shuffledQuestions = [];
     let currentQuestionIndex = 0;
     let score = 0;
 
@@ -462,25 +448,26 @@
     function initQuiz() {
         currentQuestionIndex = 0;
         score = 0;
-        // 毎回起動時に問題の順番をシャッフルする
-        shuffledQuestions = shuffleArray(quizData);
         quizScreen.style.display = 'flex';
         resultScreen.style.display = 'none';
+
+        // 問題群を毎回ランダムに並び替える
+        quizData.sort(() => Math.random() - 0.5);
+
         showQuestion();
     }
 
     function showQuestion() {
-        // リセット
         feedbackBox.style.display = 'none';
         nextBtn.style.display = 'none';
         optionsContainer.innerHTML = '';
 
-        const currentData = shuffledQuestions[currentQuestionIndex];
-        progressText.innerText = `Question ${currentQuestionIndex + 1} / ${shuffledQuestions.length}`;
+        const currentData = quizData[currentQuestionIndex];
+        progressText.innerText = `Question ${currentQuestionIndex + 1} / ${quizData.length}`;
         questionText.innerText = currentData.question;
 
-        // 4つの選択肢の並び順も毎回シャッフルする
-        const shuffledOptions = shuffleArray(currentData.options);
+        // 選択肢の配列をコピーしてランダムにシャッフルする
+        const shuffledOptions = [...currentData.options].sort(() => Math.random() - 0.5);
 
         shuffledOptions.forEach(option => {
             const button = document.createElement('button');
@@ -492,10 +479,9 @@
     }
 
     function checkAnswer(selectedButton, selectedOption) {
-        const currentData = shuffledQuestions[currentQuestionIndex];
+        const currentData = quizData[currentQuestionIndex];
         const allButtons = optionsContainer.querySelectorAll('.option-btn');
         
-        // 全ボタンを無効化
         allButtons.forEach(btn => btn.disabled = true);
 
         if (selectedOption === currentData.answer) {
@@ -508,7 +494,6 @@
             feedbackBox.className = 'feedback-box wrong';
             feedbackTitle.innerText = '❌ おしい！';
             
-            // 正解のボタンをハイライト
             allButtons.forEach(btn => {
                 if (btn.innerText === currentData.answer) {
                     btn.classList.add('correct');
@@ -523,7 +508,7 @@
 
     function nextQuestion() {
         currentQuestionIndex++;
-        if (currentQuestionIndex < shuffledQuestions.length) {
+        if (currentQuestionIndex < quizData.length) {
             showQuestion();
         } else {
             showResult();
@@ -533,9 +518,8 @@
     function showResult() {
         quizScreen.style.display = 'none';
         resultScreen.style.display = 'flex';
-        finalScore.innerText = `${score} / ${shuffledQuestions.length}`;
+        finalScore.innerText = `${score} / ${quizData.length}`;
         
-        // スコアに応じたコメント
         if (score === 30) {
             resultComment.innerText = "完璧です！今すぐ海外のスパでトップセラピストとして働けます！🌟";
         } else if (score >= 20) {
@@ -551,18 +535,9 @@
         initQuiz();
     }
 
-    // 初回起動
+    // クイズ開始
     initQuiz();
 </script>
 
 </body>
 </html>
-```
-eof
-
----
-
-### 🌟 アップデート後の効果
-これでアプリをリロードしたり、最後の「もう一度挑戦する」ボタンを押したりするたびに、全く違う順番で問題が出題され、ボタンの選択肢（A・B・C・D）の配置も毎回ランダムにシャッフルされます！
-
-友達の英語学習がより本格的で実践的になるはずです。GitHubにこのコードを上書きコミットしたら、お友達に「ランダム版になったよ！」と伝えてあげてください。
